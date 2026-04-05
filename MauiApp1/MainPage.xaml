@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MatrixMobile.MainPage"
+             x:DataType="vm:TCPViewModel"
+             xmlns:vm="clr-namespace:MatrixMobile">
+    <ContentPage.BindingContext>
+        <vm:TCPViewModel/>
+    </ContentPage.BindingContext>
+    <Grid RowDefinitions="Auto,*,Auto">
+        <ScrollView Grid.Row="0" MaximumHeightRequest="350">
+            <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" Padding="20, 0, 20, 0">
+
+                <!-- Блок: Порт слушания -->
+                <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" Margin="0,5,0,5">
+                    <Label Grid.Column="0"
+                        Text="Порт слушания:"
+                        VerticalTextAlignment="Center"
+                        FontAttributes="Bold"
+                        FontSize="14"/>
+                    <Entry Grid.Column="1"
+                        x:Name="ListenPortEntry"
+                        Placeholder="5010"
+                        Keyboard="Numeric"
+                        MaxLength="5"
+                        TextColor="Black"
+                        Margin="5,0,5,0"/>
+                    <Button Grid.Column="2"
+                        x:Name="ChangePortButton"
+                        Text="Применить"
+                        FontSize="12"
+                        Clicked="ChangePortButton_Clicked"/>
+                </Grid>
+
+                <!-- Блок: Подключение к серверу -->
+                <Grid Grid.Row="1" ColumnDefinitions="*, *" Margin="0,5,0,5">
+                    <Button Grid.Column="0"
+                        x:Name="ConnectServerButton"
+                        Text="Подключиться к серверу"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        Margin="0,0,5,0"
+                        Clicked="ConnectServerButton_Clicked"/>
+                    <Button Grid.Column="1"
+                        x:Name="DisconnectServerButton"
+                        Text="Отключиться от сервера"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        Margin="5,0,0,0"
+                        Clicked="DisconnectServerButton_Clicked"/>
+                </Grid>
+
+                <Grid Grid.Row="2" ColumnDefinitions="Auto, *, *, Auto" Margin="0,5,0,5">
+                    <Label Grid.Column="0"
+                        Text="Сервер"
+                        VerticalTextAlignment="Center"
+                        FontAttributes="Bold"
+                        FontSize="14"/>
+                    <Entry Grid.Column="1"
+                        x:Name="ServerIPAddressEntry"
+                        Placeholder="127.0.0.1"
+                        TextColor="Black"
+                        Margin="5,0,5,0"/>
+                    <Entry Grid.Column="2"
+                        x:Name="ServerPortEntry"
+                        Placeholder="8080" 
+                        Keyboard="Numeric"
+                        MaxLength="5"
+                        TextColor="Black"
+                        Margin="5,0,5,0"/>
+                    <Button Grid.Column="3"
+                        x:Name="SetServerButton"
+                        Text="Задать"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        Clicked="SetServerButton_Clicked"/>
+                </Grid>
+
+                <!-- Разделитель -->
+                <BoxView Grid.Row="3" HeightRequest="1" Color="LightGray" Margin="0,5,0,5"/>
+
+                <!-- Блок: Протокол счётчика -->
+                <Grid Grid.Row="4" ColumnDefinitions="Auto, *" Margin="0,5,0,5">
+                    <Label Grid.Column="0"
+                        Text="Протокол:"
+                        VerticalTextAlignment="Center"
+                        FontAttributes="Bold"
+                        FontSize="14"/>
+                    <Picker Grid.Column="1"
+                        x:Name="ProtocolPicker"
+                        Title="Выберите протокол"
+                        Margin="5,0,0,0"
+                        SelectedIndexChanged="ProtocolPicker_SelectedIndexChanged">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>SANEXT/ЭКОНОМ</x:String>
+                                <x:String>Меркурий 206/204</x:String>
+                                <x:String>ЭКОНОМ ВОДА</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </Grid>
+
+                <!-- Блок: Сетевой адрес прибора -->
+                <Grid Grid.Row="5" ColumnDefinitions="Auto, *" Margin="0,5,0,5">
+                    <Label Grid.Column="0"
+                        Text="Сетевой адрес:"
+                        VerticalTextAlignment="Center"
+                        FontAttributes="Bold"
+                        FontSize="14"/>
+                    <Entry Grid.Column="1"
+                        x:Name="NetworkAddressEntry"
+                        Placeholder="Введите сетевой адрес"
+                        TextColor="Black"
+                        Margin="5,0,0,0"/>
+                </Grid>
+
+                <!-- Блок: Кнопка формирования и отправки команды -->
+                <Button Grid.Row="6"
+                    x:Name="BuildAndSendButton"
+                    Text="Сформировать команду и отправить"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    Margin="0,5,0,5"
+                    Clicked="BuildAndSendButton_Clicked"/>
+
+            </Grid>
+        </ScrollView>
+
+        <ScrollView Grid.Row="1" Padding="20, 10, 20, 10" x:Name="ScrollViewLine">
+            <Border StrokeThickness="1" Stroke="#D3D3D3">
+                <VerticalStackLayout>
+                    <Label 
+                        x:Name="HexDataLabel"
+                        Text="{Binding HexData}"
+                        FontSize="14"
+                        LineBreakMode="WordWrap"
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="StartAndExpand"/>
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="Auto, *" Padding="20, 0, 20, 0">
+            <VerticalStackLayout Grid.Column="0">
+                <Label 
+                    x:Name="ServerStatusLabel"
+                    Text="Server status"
+                    FontAttributes="Bold"
+                    FontSize="16"/>
+                <Label 
+                    x:Name="ClientStatusLabel"
+                    Text="Client status"
+                    FontAttributes="Bold"
+                    FontSize="16"/>
+            </VerticalStackLayout>
+            <Button 
+                x:Name="ClearLogsButton"
+                Text="Очистить логи"
+                FontAttributes="Bold"
+                FontSize="16"
+                Grid.Column="1"
+                Clicked="ClearLogsButton_Clicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>

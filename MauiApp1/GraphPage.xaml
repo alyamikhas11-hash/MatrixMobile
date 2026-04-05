@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MatrixMobile.GraphPage"
+             x:DataType="vm:TCPViewModel"
+             xmlns:vm="clr-namespace:MatrixMobile"
+             Title="GraphPage">
+    <ContentPage.BindingContext>
+        <vm:TCPViewModel/>
+    </ContentPage.BindingContext>
+    <Grid HorizontalOptions="Center" VerticalOptions="Center" RowDefinitions="*,Auto">
+        <Border Grid.Row="0"
+            StrokeThickness="1"
+            Stroke="#D3D3D3"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+            <GraphicsView 
+                x:Name="graphicsView"
+                HeightRequest="600"
+                WidthRequest="600"
+                Drawable="{Binding TreeDrawable}" 
+                StartInteraction="OnStartInteraction"
+                DragInteraction="OnDragInteraction"
+                EndInteraction="OnEndInteraction"/>
+        </Border>
+
+        <HorizontalStackLayout Grid.Row="1">
+            <Entry 
+                x:Name="JsonEntry"
+                Placeholder="json для графа"
+                TextColor="Gray"
+                WidthRequest="200" />
+            <Button 
+                x:Name="BuildGraphButton"
+                Text="Построить граф"
+                FontAttributes="Bold"
+                FontSize="16"
+                Clicked="BuildGraphButton_Clicked"/>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

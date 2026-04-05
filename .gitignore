@@ -1,0 +1,60 @@
+# Build artifacts
+bin/
+obj/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.vsp
+
+# IDE-specific files
+.vscode/
+.idea/
+*.sln.docstates
+*.code-workspace
+
+# Rider-specific files
+.idea/
+
+# Mac build artifacts
+.DS_Store
+
+# Visual Studio working files
+.vs/
+*.sln.ide
+.vsscc
+*.VC.db
+*.VC.VC.opendb
+
+# Maui-specific files
+platforms/**/bin/
+platforms/**/obj/
+platforms/**/build/
+
+# Configuration files
+appsettings.json
+appsettings.*.json
+
+# Log files
+*.log
+
+# Backup and temporary files
+*.bak
+*.swp
+*.tmp
+*.temp
+
+# Package management files
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Images and generated assets
+Resources/**/*.designer.cs
+Resources/**/*.resx
+Resources/**/*.xaml.cs
+
+# Other temporary or unnecessary files
+*.~*
