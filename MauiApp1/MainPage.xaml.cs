@@ -1,7 +1,8 @@
+using System.Runtime.InteropServices;
 using MatrixMobile.Protocols;
 using MatrixMobile.Protocols.Crc;
-using MatrixMobile.Protocols.SANEXT;
 using MatrixMobile.Protocols.ECONOM_WATER;
+using MatrixMobile.Protocols.SANEXT;
 
 namespace MatrixMobile
 {
@@ -13,9 +14,12 @@ namespace MatrixMobile
         private readonly MercuryProtocol _mercuryProtocol = new();
         private int _selectedProtocol = -1; // 0=SANEXT, 1=Mercury, 2=ECONOM_WATER
 
+
+
         public MainPage()
         {
             InitializeComponent();
+
 
             BindingContext = App.ViewModel;
 
@@ -39,6 +43,8 @@ namespace MatrixMobile
             ListenPortEntry.Text = localPort.ToString();
             ProtocolPicker.SelectedIndex = 2; // ЭКОНОМ ВОДА по умолчанию
         }
+
+
 
         private void OnDataReceived(string data)
         {
